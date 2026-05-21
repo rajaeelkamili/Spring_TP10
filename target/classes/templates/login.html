@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion – Application Sécurisée</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="login-card">
+
+        <!-- En-tête -->
+        <div class="card-header">
+            <div class="lock-icon">🔐</div>
+            <h1>Authentification</h1>
+            <p class="subtitle">Accès sécurisé – Spring Security</p>
+        </div>
+
+        <!-- Messages dynamiques -->
+        <div th:if="${param.error}" class="alert alert-error">
+            ⚠ Identifiants incorrects. Veuillez réessayer.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success">
+            ✔ Vous avez été déconnecté avec succès.
+        </div>
+
+        <!-- Formulaire -->
+        <!--
+            th:action="@{/authenticate}" : URL POST interceptée par Spring Security.
+            Spring Security compare les identifiants avec le UserDetailsService
+            et crée un objet Authentication dans le SecurityContext si valides.
+        -->
+        <form th:action="@{/authenticate}" method="post" class="login-form">
+
+            <!-- Token CSRF généré automatiquement par Thymeleaf + Spring Security -->
+
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="admin  ou  user"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="••••••••"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn-login">
+                Se connecter →
+            </button>
+
+        </form>
+
+        <!-- Aide rapide (à supprimer en production) -->
+        <details class="hint-box">
+            <summary>Comptes de test</summary>
+            <table>
+                <tr><th>Utilisateur</th><th>Mot de passe</th><th>Rôle</th></tr>
+                <tr><td>admin</td><td>1234</td><td>ADMIN</td></tr>
+                <tr><td>user</td><td>1111</td><td>USER</td></tr>
+            </table>
+        </details>
+
+    </div>
+</div>
+
+</body>
+</html>

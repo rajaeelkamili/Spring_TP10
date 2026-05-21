@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="dashboard-card">
+
+        <div class="dashboard-header admin-header">
+            <span class="role-badge">🛡</span>
+            <h1>Espace Administrateur</h1>
+            <p class="subtitle">Connecté en tant que : <strong th:text="${username}">admin</strong></p>
+        </div>
+
+        <div class="info-box">
+            <p>
+                Cette section est <strong>réservée aux utilisateurs ayant le rôle ADMIN</strong>.
+                Spring Security bloque automatiquement tout accès non autorisé
+                (HTTP 403 – Accès refusé) pour les autres rôles.
+            </p>
+        </div>
+
+        <!-- Fonctionnalités fictives pour illustrer le TP -->
+        <div class="feature-list">
+            <div class="feature-item">📋 Gestion des utilisateurs</div>
+            <div class="feature-item">⚙ Configuration système</div>
+            <div class="feature-item">📊 Statistiques globales</div>
+            <div class="feature-item">🔑 Gestion des rôles</div>
+        </div>
+
+        <div class="card-footer">
+            <a th:href="@{/home}" class="btn-back">← Retour à l'accueil</a>
+            <a th:href="@{/logout}" class="btn-logout">⏏ Déconnexion</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

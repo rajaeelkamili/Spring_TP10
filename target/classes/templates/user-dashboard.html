@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord Utilisateur</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="dashboard-card">
+
+        <div class="dashboard-header user-header">
+            <span class="role-badge">👤</span>
+            <h1>Espace Utilisateur</h1>
+            <p class="subtitle">Connecté en tant que : <strong th:text="${username}">user</strong></p>
+        </div>
+
+        <div class="info-box">
+            <p>
+                Cette section est accessible aux rôles <strong>USER</strong> et <strong>ADMIN</strong>.
+                La règle <code>hasAnyRole("USER", "ADMIN")</code> dans
+                <code>SecurityConfig</code> autorise les deux profils.
+            </p>
+        </div>
+
+        <!-- Fonctionnalités fictives pour illustrer le TP -->
+        <div class="feature-list">
+            <div class="feature-item">📁 Mes documents</div>
+            <div class="feature-item">📬 Mes messages</div>
+            <div class="feature-item">🔔 Notifications</div>
+            <div class="feature-item">⚙ Mon profil</div>
+        </div>
+
+        <div class="card-footer">
+            <a th:href="@{/home}" class="btn-back">← Retour à l'accueil</a>
+            <a th:href="@{/logout}" class="btn-logout">⏏ Déconnexion</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

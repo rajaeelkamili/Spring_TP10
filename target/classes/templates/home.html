@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil – Application Sécurisée</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="dashboard-card">
+
+        <div class="dashboard-header home-header">
+            <span class="role-badge">🏠</span>
+            <h1>Bienvenue, <span th:text="${username}">Utilisateur</span> !</h1>
+            <p class="subtitle">Connexion réussie – choisissez votre espace</p>
+        </div>
+
+        <!-- Affichage des rôles (Thymeleaf-Security) -->
+        <div class="info-box">
+            <strong>Rôle(s) :</strong>
+            <span th:each="role : ${roles}" class="role-tag" th:text="${role.authority}"></span>
+        </div>
+
+        <!-- Navigation conditionnelle selon le rôle -->
+        <div class="nav-cards">
+
+            <!-- Espace Utilisateur : accessible à USER et ADMIN -->
+            <a th:href="@{/user/dashboard}" class="nav-card user-card">
+                <div class="nav-icon">👤</div>
+                <div class="nav-title">Espace Utilisateur</div>
+                <div class="nav-desc">Accessible aux rôles USER et ADMIN</div>
+            </a>
+
+            <!-- Espace Admin : accessible à ADMIN uniquement -->
+            <a th:href="@{/admin/dashboard}" class="nav-card admin-card">
+                <div class="nav-icon">🛡</div>
+                <div class="nav-title">Espace Administrateur</div>
+                <div class="nav-desc">Réservé au rôle ADMIN</div>
+            </a>
+
+        </div>
+
+        <div class="card-footer">
+            <!-- th:href="@{/logout}" → Spring Security traite cette URL automatiquement -->
+            <a th:href="@{/logout}" class="btn-logout">⏏ Se déconnecter</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
